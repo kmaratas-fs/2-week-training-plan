@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full Scale — Kentward Maratas · 2-Week Training Plan</title>
+<style>
+/* ── Full Scale Brand System ── fullscale.ph production tokens ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --fs-green:      #17A150;
+  --fs-orange:     #FF6600;
+  --fs-navy:       #1F242E;
+  --fs-white:      #FFFFFF;
+  --fs-off-white:  #F9FAFB;
+  --fs-border:     #E5E7EB;
+  --fs-muted:      #6B7280;
+  --fs-grad-green:  linear-gradient(135deg, #148f47 0%, #1ab359 50%, #2eb867 100%);
+  --fs-grad-orange: linear-gradient(135deg, #e65c00 0%, #ff6600 50%, #ff751a 100%);
+  --fs-grad-header: linear-gradient(90deg, #17A150, #FF6600);
+  --fs-shadow-sm: 0 1px 2px 0 rgba(31,36,46,0.05);
+  --fs-font:  system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --fs-mono:  'SF Mono', 'Cascadia Code', Consolas, 'Courier New', monospace;
+}
+
+body { font-family: var(--fs-font); background: var(--fs-off-white); color: var(--fs-navy); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+.fs-header { background: var(--fs-navy); color: var(--fs-white); padding: 24px 32px; position: relative; overflow: hidden; }
+.fs-header::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--fs-grad-header); }
+.fs-header-org   { font-size: 10px; font-weight: 700; letter-spacing: .10em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 6px; }
+.fs-header-title { font-size: 20px; font-weight: 700; }
+.fs-header-meta  { font-size: 12px; color: rgba(255,255,255,.45); margin-top: 4px; }
+
+.fs-section-title { font-size: 18px; font-weight: 700; color: var(--fs-navy); margin: 32px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--fs-green); }
+
+.fs-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.fs-table thead tr { background: var(--fs-green); color: var(--fs-white); }
+.fs-table th { padding: 10px 14px; font-weight: 600; text-align: left; }
+.fs-table td { padding: 9px 14px; border-bottom: 1px solid var(--fs-border); vertical-align: top; }
+.fs-table tbody tr:nth-child(even) { background: var(--fs-off-white); }
+.fs-table .val-good   { color: var(--fs-green);  font-weight: 700; }
+.fs-table .val-alert  { color: var(--fs-orange); font-weight: 700; }
+
+.fs-card { background: var(--fs-white); border: 1px solid var(--fs-border); border-radius: 12px; padding: 20px 24px; box-shadow: var(--fs-shadow-sm); }
+
+.fs-footer { background: var(--fs-navy); color: rgba(255,255,255,.38); font-size: 11px; padding: 16px 32px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-top: 40px; }
+.fs-footer strong { color: rgba(255,255,255,.7); }
+
+.fs-wrap   { max-width: 1200px; margin: 0 auto; padding: 0 32px 48px; }
+.fs-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--fs-muted); margin-bottom: 6px; }
+.fs-mono    { font-family: var(--fs-mono); }
+
+/* ── Training-plan-specific ── */
+.meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+.meta-item { background: var(--fs-white); border: 1px solid var(--fs-border); border-radius: 10px; padding: 12px 14px; }
+.meta-item .k { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--fs-muted); margin-bottom: 3px; }
+.meta-item .v { font-size: 13px; font-weight: 600; }
+
+.day-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 14px 0; }
+.day-card { background: var(--fs-white); border: 1px solid var(--fs-border); border-radius: 10px; padding: 12px; font-size: 11.5px; display: flex; flex-direction: column; gap: 7px; box-shadow: var(--fs-shadow-sm); }
+.day-card .day-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--fs-muted); }
+.day-card .day-title { font-size: 13px; font-weight: 700; line-height: 1.3; }
+.day-card .sec-label { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--fs-muted); }
+.day-card ul { padding-left: 14px; }
+.day-card li { margin-bottom: 3px; }
+.day-card .deliverable { background: rgba(23,161,80,.07); border: 1px solid rgba(23,161,80,.25); border-radius: 6px; padding: 6px 8px; }
+.day-card .tools { color: var(--fs-muted); }
+.day-card .stretch { background: rgba(255,102,0,.06); border: 1px dashed rgba(255,102,0,.4); border-radius: 6px; padding: 5px 8px; }
+
+.track-tag { display: inline-block; color: #fff; padding: 2px 9px; border-radius: 10px; font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.req-chip { display: inline-block; background: var(--fs-off-white); border: 1px solid var(--fs-border); font-size: 9.5px; padding: 1px 7px; border-radius: 10px; margin: 1px 2px 1px 0; }
+
+.course-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.course-link { display: inline-block; font-size: 10.5px; font-weight: 600; color: var(--fs-green); background: rgba(23,161,80,.07); border: 1px solid rgba(23,161,80,.3); border-radius: 6px; padding: 3px 8px; text-decoration: none; }
+.course-link:hover { background: rgba(23,161,80,.14); }
+.no-course { font-size: 10.5px; color: var(--fs-orange); font-weight: 600; }
+
+.milestone-strip { background: var(--fs-navy); color: var(--fs-white); border-radius: 10px; padding: 12px 16px; margin: 6px 0 20px; font-size: 12px; }
+.milestone-strip .ms-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #2eb867; margin-bottom: 5px; }
+.milestone-strip ul { padding-left: 16px; }
+.milestone-strip li { margin-bottom: 2px; }
+.milestone-strip .cooldown { color: #FF9A4D; font-weight: 700; }
+
+.legend-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 11.5px; background: var(--fs-white); border: 1px solid var(--fs-border); border-radius: 8px; padding: 5px 10px; }
+.legend-swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+</style>
+</head>
+<body>
+
+<div class="fs-header">
+  <div class="fs-header-org">Full Scale · Bench Program</div>
+  <div class="fs-header-title">Kentward Maratas — Your 2-Week Training Plan</div>
+  <div class="fs-header-meta">Prepared by Harvey Martus (EM) · Role Track: Full-Stack Developer — C#/ASP.NET + React/Next.js</div>
+</div>
+
+<div class="fs-wrap">
+
+  <!-- ══════════ TECHNICAL COMPETENCIES ══════════ -->
+  <div class="fs-eyebrow" style="margin-top:32px">Scored Against JG2 (Junior Developer) Bar</div>
+  <div class="fs-section-title">Technical Competencies</div>
+  <table class="fs-table">
+    <thead><tr><th>Competency</th><th>Evidence (Mock Interview)</th><th>JG2 Bar</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>C# / ASP.NET Core</td><td>Layering correct; DI understood as the testability seam; standardized-setup preference reasoned</td><td>Builds CRUD endpoints with proper layering</td><td class="val-good">Strong</td></tr>
+      <tr><td>SQL &amp; Data Access</td><td>Cannot explain an index; query answer missed JOIN/GROUP BY; but slow-page diagnosis instincts are correct</td><td>Writes correct joins/aggregates; knows what an index does</td><td class="val-alert">Gap — [HIGH]</td></tr>
+      <tr><td>EF Core behavior</td><td>Knows AsNoTracking, tracking-on-save behavior, batch fetching — unusually good for level; views generated SQL via console.WriteLine only</td><td>Uses EF efficiently; inspects generated SQL properly</td><td>Adequate</td></tr>
+      <tr><td>Git &amp; Collaboration</td><td>Basic flow fine; no rebase; manual copy-into-main conflict resolution</td><td>Feature-branch + PR flow; safe rebase/merge; clean conflict resolution</td><td class="val-alert">Gap — [HIGH]</td></tr>
+      <tr><td>TypeScript</td><td>Real generic API-envelope typing; but strict mode never used; stale closure unknown</td><td>Strict mode on; understands type safety boundaries</td><td>Adequate → Gap edge</td></tr>
+      <tr><td>React / Next.js</td><td>Server vs client component distinction ok; useEffect deps learned; loading/error states standard</td><td>Component delivery with correct data-fetching patterns</td><td>Adequate</td></tr>
+      <tr><td>Debugging &amp; Troubleshooting</td><td>Ordered isolation (console → network → stack trace); strong perf-debugging record</td><td>Independent root-causing</td><td class="val-good">Strong</td></tr>
+      <tr><td>Resilience / Error Handling</td><td>Timeout scenario answer confused; no fallback/cancellation concepts</td><td>Basic timeout + graceful failure handling</td><td class="val-alert">Gap (junior scope)</td></tr>
+      <tr><td>AI Workflow</td><td>Copilot for boilerplate/tests/specific logic; studies hard domains manually first; catches AI's over-fetching query mistakes</td><td>Uses AI with verification</td><td class="val-good">Strong</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ══════════ BEHAVIORAL COMPETENCIES ══════════ -->
+  <div class="fs-eyebrow" style="margin-top:32px">Non-Technical Assessment</div>
+  <div class="fs-section-title">Behavioral Competencies</div>
+  <table class="fs-table">
+    <thead><tr><th>Competency</th><th>Evidence</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Ownership</td><td>Owned the check-payment mistake openly; drove the 3-iteration Time Clock perf fix from investigation to proposal</td><td class="val-good">Strong</td></tr>
+      <tr><td>Self-direction</td><td>Driving his own action plan week-to-week; worries specifically about items that aren't employee-independent; asked EM if he can book <em>more</em> technical interviews to improve</td><td class="val-good">Strong</td></tr>
+      <tr><td>Requirements discipline</td><td>Won't write code before requirements are clear; re-confirms his plan — rare and valuable at JG2</td><td class="val-good">Strong</td></tr>
+      <tr><td>Learning approach</td><td>Chose 2 weeks of manual study over AI for PayMongo; asks previous bench batchmates how they handled tasks</td><td class="val-good">Strong</td></tr>
+      <tr><td>English Communication</td><td>Content is right but delivery is very disfluent — choppy sentences, restarts, "again sir" repeats throughout a 53-min session</td><td class="val-alert">Gap — [HIGH] for client placement</td></tr>
+    </tbody>
+  </table>
+
+  <div class="fs-eyebrow" style="margin-top:32px">Training Plan</div>
+  <div class="fs-section-title">2-Week Training Plan</div>
+
+  <div class="fs-card" style="margin-bottom:16px">
+    <div class="meta-grid">
+      <div class="meta-item"><div class="k">Goal</div><div class="v">Level up SQL (3 days), Git workflow (2 days) &amp; TypeScript strictness; formalize your testing and add reliability basics; ship a "Task Board" (ASP.NET Core + EF Core) with DB-side pagination, a proven index, full tests and timeout handling — all via feature branches + PRs</div></div>
+      <div class="meta-item"><div class="k">Starts</div><div class="v">TBD — your EM will confirm before Day 1</div></div>
+      <div class="meta-item"><div class="k">Time</div><div class="v">~4 hrs/day (~2h learning + ~2h hands-on) · 10 days</div></div>
+      <div class="meta-item"><div class="k">Check-in</div><div class="v">EOD message to your EM: Done · Blocked · Tomorrow</div></div>
+      <div class="meta-item"><div class="k">Language</div><div class="v">All updates, PRs &amp; deliverables in English from Day 1 — practice finishing the sentence first: one complete answer sentence, then the detail</div></div>
+      <div class="meta-item"><div class="k">Note</div><div class="v">Debugging &amp; performance work are excluded — you're already strong there (we'll use it on Day 9). House rule: every change lands via feature branch + PR, your EM reviews. Daily habit: record a 1-min standup video + EOD message. No Next.js scaffold — frontend is out of scope this plan.</div></div>
+    </div>
+  </div>
+
+  <!-- Skill IQ -->
+  <div class="fs-eyebrow">Measurement</div>
+  <div class="fs-section-title" style="margin-top:8px">Skill IQ — Before &amp; After</div>
+  <table class="fs-table">
+    <thead><tr><th>Track</th><th>Assessment</th><th>Baseline (Day 1 — Mon W1)</th><th>Retake</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>TypeScript</td>
+        <td><a class="course-link" href="https://app.pluralsight.com/skilliq/typescript/intro" target="_blank">Pluralsight Skill IQ — TypeScript</a></td>
+        <td>Take all three Skill IQs on Day 1 before opening any course — send scores to your EM</td>
+        <td class="val-alert" rowspan="3">Mon W3 — Pluralsight enforces a 14-day cooldown. Your EM will book all three slots with you on Fri W2.</td>
+      </tr>
+      <tr>
+        <td>Git &amp; Collaborative Workflow</td>
+        <td><a class="course-link" href="https://app.pluralsight.com/skilliq/git/intro" target="_blank">Pluralsight Skill IQ — Git</a> <span style="color:var(--fs-muted)">+ EM-run exercise</span></td>
+        <td>Day 1 with your EM</td>
+      </tr>
+      <tr>
+        <td>SQL &amp; Data Access</td>
+        <td><a class="course-link" href="https://app.pluralsight.com/skilliq/sql/intro" target="_blank">Pluralsight Skill IQ — SQL</a> <span style="color:var(--fs-muted)">+ EM-run exercise</span></td>
+        <td>Day 1 with your EM</td>
+      </tr>
+      <tr><td>Communication Clarity</td><td>EM oral review</td><td>Day 1 — 1-min baseline video</td><td>Fri W2 — full walkthrough</td></tr>
+    </tbody>
+  </table>
+
+  <!-- Track Legend -->
+  <div class="fs-eyebrow" style="margin-top:24px">Tracks</div>
+  <div class="legend-row">
+    <div class="legend-item"><span class="legend-swatch" style="background:#F05033"></span>Git &amp; Collaborative Workflow</div>
+    <div class="legend-item"><span class="legend-swatch" style="background:#E65100"></span>SQL &amp; Data Access</div>
+    <div class="legend-item"><span class="legend-swatch" style="background:#3178C6"></span>TypeScript</div>
+    <div class="legend-item"><span class="legend-swatch" style="background:#0288D1"></span>Testing &amp; Reliability</div>
+    <div class="legend-item"><span class="legend-swatch" style="background:#C62828"></span>Communication Clarity</div>
+  </div>
+
+  <!-- WEEK 1 -->
+  <div class="fs-eyebrow">Week 1 — Git Workflow + SQL &amp; Data Access (the "Task Board")</div>
+  <div class="day-grid">
+
+    <div class="day-card">
+      <div class="day-label">Mon · W1 · Day 1</div>
+      <div class="day-title">Baselines &amp; Project Setup</div>
+      <div><span class="track-tag" style="background:#F05033">Git</span> <span class="track-tag" style="background:#E65100">SQL</span> <span class="track-tag" style="background:#3178C6">TS</span></div>
+      <div><span class="sec-label">Requires</span><br><span class="req-chip">None — Day 1</span></div>
+      <div><span class="sec-label">Activity (~2.5h assess + ~1.5h setup)</span>
+        <ul>
+          <li><strong>First, before any course:</strong> take all three Skill IQ baselines (TypeScript, Git, SQL) and the EM-run baseline exercises — scores captured before opening any course</li>
+          <li><strong>Comms baseline:</strong> record a 1-min self-intro video (no retakes) — this is what your Fri W2 improvement gets measured against</li>
+          <li>Scaffold an ASP.NET Core <em>task-board</em> API (EF Core + SQLite file DB); init Git repo on GitHub</li>
+          <li>Set up the house rule with your EM: main is protected, every change lands via feature branch + PR</li>
+        </ul>
+      </div>
+      <div class="deliverable"><span class="sec-label">Deliverable</span><br>All baseline scores + baseline video sent to EM · repo link · seeded DB (users + tasks) screenshot</div>
+      <div class="tools"><span class="sec-label">Tools</span> · IDE, .NET SDK, GitHub, Pluralsight</div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-label">Tue · W1 · Day 2</div>
+      <div class="day-title">Git I — The Real Feature-Branch Flow</div>
+      <div><span class="track-tag" style="background:#F05033">Git</span> <span class="track-tag" style="background:#C62828">Comms</span></div>
+      <div><span class="sec-label">Requires</span><br><span class="req-chip">Day 1 repo + baseline scores</span></div>
+      <div><span class="sec-label">Activity (~2h course + ~2h hands-on)</span>
+        <ul>
+          <li>Course: <strong>Getting Started with Git 2</strong></li>
+          <li>Run the full flow properly: branch → commit → push → PR → address your EM's review comments → merge</li>
+          <li>Conflict lab: your EM plants a merge conflict — resolve it by reading both sides and keeping both intents (never copy-paste your version over the file)</li>
+        </ul>
+      </div>
+      <div class="deliverable"><span class="sec-label">Deliverable</span><br>PR #1 — merged via proper flow with review history visible</div>
+      <div class="tools"><span class="sec-label">Tools</span> · IDE, Git, GitHub</div>
+      <div class="course-links"><a class="course-link" href="https://www.pluralsight.com/courses/getting-started-git" target="_blank">Getting Started with Git 2</a></div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-label">Wed · W1 · Day 3</div>
+      <div class="day-title">Git II — Rebase, Merge &amp; Recovery</div>
+      <div><span class="track-tag" style="background:#F05033">Git</span></div>
+      <div><span class="sec-label">Requires</span><br><span class="req-chip">Day 2 PR #1</span></div>
+      <div><span class="sec-label">Activity (~2h 20m course + ~1.5h hands-on)</span>
+        <ul>
+          <li>Course: <strong>Git Branching and Merging</strong></li>
+          <li>Rebase a stale feature branch onto main; do the same update via merge; compare the two histories and write down the trade-off in your own words</li>
+          <li>Safety net: find a "lost" commit with <span class="fs-mono">git reflog</span> and restore it</li>
+        </ul>
+      </div>
+      <div class="deliverable"><span class="sec-label">Deliverable</span><br>PR #2 — rebased branch merged · short MD on merge vs rebase with your own example</div>
+      <div class="tools"><span class="sec-label">Tools</span> · IDE, Git, GitHub</div>
+      <div class="course-links"><a class="course-link" href="https://www.pluralsight.com/courses/git-branching-merging" target="_blank">Git Branching and Merging</a></div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-label">Thu · W1 · Day 4</div>
+      <div class="day-title">SQL I — Joins, Aggregates &amp; the Zero-Task Query</div>
+      <div><span class="track-tag" style="background:#E65100">SQL</span></div>
+      <div><span class="sec-label">Requires</span><br><span class="req-chip">Day 1 seeded DB</span></div>
+      <div><span class="sec-label">Activity (~1.5h course + ~2.5h lab)</span>
+        <ul>
+          <li>Course: <strong>Querying Data from PostgreSQL</strong> (Beginner, ANSI SQL — matches the database you actually use)</li>
+          <li>Write this query correctly: every user with their open-task count <em>including users with zero</em> — LEFT JOIN, filter in the ON clause, <span class="fs-mono">COUNT(t.id)</span>; verify with row counts on your seeded DB</li>
+        </ul>
+      </div>
+      <div class="deliverable"><span class="sec-label">Deliverable</span><br>PR #3 — the corrected query + row-count verification evidence</div>
+      <div class="tools"><span class="sec-label">Tools</span> · DB client, IDE, GitHub</div>
+      <div class="course-links"><a class="course-link" href="https://www.pluralsight.com/courses/querying-data-postgresql" target="_blank">Querying Data from PostgreSQL</a></div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-label">Fri · W1 · Day 5</div>
+      <div class="day-title">SQL II — Indexes, Built and Proven</div>
+      <div><span class="track-tag" style="background:#E65100">SQL</span> <span class="track-tag" style="background:#C62828">Comms</span></div>
+      <div><span class="sec-label">Requires</span><br><span class="req-chip">Day 4 PR #3</span></div>
+      <div><span class="sec-label">Activity (~4h hands-on, no course)</span>
+        <ul>
+          <li>A full day on indexes: seed 100k tasks, time the slow query, add a <span class="fs-mono">(user_id, status, created_at)</span> index, re-time, capture the query plan before/after</li>
+          <li>Write your own one-paragraph explainer: what is an index and when do you add one — plain English, your words</li>
+          <li>Week-1 summary MD + 5-min verbal summary to your EM + your daily recorded standup</li>
+        </ul>
+      </div>
+      <div class="deliverable"><span class="sec-label">Deliverable</span><br>PR #4 — index migration with before/after timings + plan screenshots · index explainer MD · week-1 summary</div>
+      <div class="tools"><span class="sec-label">Tools</span> · DB client, IDE, GitHub</div>
+    </div>
+  </div>
+
+  <div class="milestone-strip">
+    <div class="ms-title">Week 1 Milestones — EOD Friday</div>
+    <ul>
+      <li>TypeScript Skill IQ + EM baselines captured; comms baseline video logged</li>
+      <li>PRs #1–#4 all landed via feature branch + PR review — zero direct-to-main commits</li>
+      <li>Zero-task-count query correct and verified with row counts</li>
+      <li>Index built and proven with before/after timings + query plan; index explainer written in your own words</li>
+      <li>Daily recorded standups running since Day 1</li>
+    </ul>
+  </div>
+
+  <!-- WEEK 2 -->
+  <div class="fs-eyebrow">Week 2 — SQL Depth, TypeScript Strictness, Testing &amp; Reliability</div>
+  <div class="day-grid">
+
+    <div class="day-card">
+      <div class="day-label">Mon · W2 · Day 6</div>
+      <div class="day-title">SQL III — DB-Side Pagination &amp; EF SQL</div>
+      <div><span class="track-tag" style="background:#E65100">SQL</span></div>
+      <div><span class="sec-label">Requires</span><br><span class="req-chip">Day 5 PR #4 (index + 100k seed)</span></div>
+      <div><span class="sec-label">Activity (~4h hands-on, no course)</span>
+        <ul>
+          <li>Build the task-list endpoint with DB-side pagination (Skip/Take in SQL, not in memory)</li>
+          <li>Annotate the SQL EF Core generates for your LINQ queries, including the paginated one (<span class="fs-mono">ToQueryString()</span> / EF logging — not console.WriteLine guessing)</li>
+          <li>Verify on the 100k-row seed: timings + row counts with and without your Day 5 index</li>
+        </ul>
+      </div>
+      <div class="deliverable"><span class="sec-label">Deliverable</span><br>PR #5 — paginated endpoint + EF-generated-SQL annotation MD + timing evidence</div>
+      <div class="tools"><span class="sec-label">Tools</span> · IDE, DB client, GitHub</div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-label">Tue · W2 · Day 7</div>
+      <div class="day-title">TypeScript — Strict Mode, One Day, No Scaffold</div>
+      <div><span class="track-tag" style="background:#3178C6">TS</span></div>
+      <div><span class="sec-label">Requires</span><br><span class="req-chip">Day 6 PR #5</span></div>
+      <div><span class="sec-label">Activity (~2h course + ~2h hands-on)</span>
+        <ul>
+          <li>TypeScript 5 Fundamentals — first half (types, interfaces, functions, classes)</li>
+          <li>Build a standalone TS module (no Next.js needed): type the paginated tasks API envelope, model task status as a discriminated union, write a guarded fetch layer (<span class="fs-mono">unknown</span> at the boundary + type guards) — strict from line one</li>
+          <li>Short MD: when <span class="fs-mono">any</span> leaks in, what it costs, and what to use instead</li>
+        </ul>
+      </div>
+      <div class="deliverable"><span class="sec-label">Deliverable</span><br>PR #6 — strict TS module (union models + guarded fetch) + any-vs-unknown MD</div>
+      <div class="tools"><span class="sec-label">Tools</span> · VS Code, tsconfig strict, GitHub</div>
+      <div class="course-links"><a class="course-link" href="https://www.pluralsight.com/courses/typescript-5-fundamentals" target="_blank">TypeScript 5 Fundamentals (first half only)</a></div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-label">Wed · W2 · Day 8</div>
+      <div class="day-title">Testing — Graded Suite (Moq as Reference)</div>
+      <div><span class="track-tag" style="background:#0288D1">Testing</span></div>
+      <div><span class="sec-label">Requires</span><br><span class="req-chip">Day 6 PR #5 (pagination endpoint)</span></div>
+      <div><span class="sec-label">Activity (~4h hands-on, course optional)</span>
+        <ul>
+          <li>You already know Moq + DI — no course day. Apply it: unit-test the approve-task service with a mocked store (approve pending, already-approved rejected, missing task throws, save verified exactly once)</li>
+          <li><strong>Graded deliverable:</strong> full test coverage on the pagination feature — page boundaries, empty page, invalid page params, ordering stability</li>
+          <li>Reference only if stuck: the official Moq Quickstart + xUnit docs</li>
+        </ul>
+      </div>
+      <div class="deliverable"><span class="sec-label">Deliverable</span><br>PR #7 — approval isolation tests + graded pagination suite (green)</div>
+      <div class="tools"><span class="sec-label">Tools</span> · IDE, xUnit/NUnit, Moq, GitHub</div>
+      <div class="course-links">
+        <a class="course-link" href="https://github.com/devlooped/moq" target="_blank">Moq Quickstart (GitHub — official)</a>
+        <a class="course-link" href="https://xunit.net/" target="_blank">xUnit.net Docs (official)</a>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-label">Thu · W2 · Day 9</div>
+      <div class="day-title">Reliability Day — N+1 Hunt + Timeouts</div>
+      <div><span class="track-tag" style="background:#0288D1">Testing</span> <span class="track-tag" style="background:#C62828">Comms</span></div>
+      <div><span class="sec-label">Requires</span><br><span class="req-chip">Day 8 PR #7</span></div>
+      <div><span class="sec-label">Activity (~3h hands-on + ~1h comms)</span>
+        <ul>
+          <li>N+1 hunt: your EM has planted a per-row query loop in the task-board API — find it with EF logging, fix it with batch fetch + AsNoTracking, prove it with query-count before/after</li>
+          <li>Resilience basics: an endpoint that calls two internal services where one times out — implement an HttpClient timeout + CancellationToken + a graceful fallback, so the request neither hangs nor returns a bare 500</li>
+          <li>Record your rehearsed 2-minute Time Clock performance story — it opens tomorrow's walkthrough</li>
+        </ul>
+      </div>
+      <div class="deliverable"><span class="sec-label">Deliverable</span><br>PR #8 — N+1 fix with query-count evidence + timeout/fallback handling · recorded 2-min narrative</div>
+      <div class="tools"><span class="sec-label">Tools</span> · IDE, EF logging, GitHub</div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-label">Fri · W2 · Day 10</div>
+      <div class="day-title">Communication Day — Full Walkthrough</div>
+      <div><span class="track-tag" style="background:#C62828">Comms</span></div>
+      <div><span class="sec-label">Requires</span><br><span class="req-chip">All W2 PRs + evidence notes</span></div>
+      <div><span class="sec-label">Activity (~4h)</span>
+        <ul>
+          <li>English-only live walkthrough of all 10 days for your EM — opens with your rehearsed 2-minute Time Clock performance story</li>
+          <li>Re-run the Day 1 exercises with your EM to measure your progress</li>
+          <li>Write the final README: how to run, design decisions, pagination + index evidence, known limitations</li>
+          <li>Book all three Mon W3 Skill IQ retakes (TypeScript, Git, SQL) with your EM</li>
+        </ul>
+      </div>
+      <div class="deliverable"><span class="sec-label">Deliverable</span><br>Live walkthrough delivered · final README</div>
+      <div class="tools"><span class="sec-label">Tools</span> · Zoom/Cliq, GitHub</div>
+    </div>
+  </div>
+
+  <div class="milestone-strip">
+    <div class="ms-title">Week 2 Milestones — EOD Friday</div>
+    <ul>
+      <li>PRs #5–#8 merged: paginated endpoint + EF-SQL annotations, strict TS module, graded pagination suite, N+1 fix + timeout/fallback handling</li>
+      <li>Walkthrough delivered — measurably cleaner than your Day 1 baseline video</li>
+      <li><span class="cooldown">Skill IQ retakes (TypeScript, Git, SQL) booked for Mon W3 — 14-day cooldown from your Day 1 baselines</span></li>
+    </ul>
+  </div>
+
+</div>
+
+<div class="fs-footer">
+  <span><strong>Full Scale</strong> — Kentward Maratas · 2-Week Training Plan</span>
+  <span>2026-07-29</span>
+</div>
+
+</body>
+</html>
