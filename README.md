@@ -4,5 +4,6 @@
     - [x] Take all three Skill IQ Baselines.
     - [x] Scaffold an ASP.NET Core task-board API (EF Core + SQLite file DB)
     - [x] Init Git repo on GitHub
-    - [] 1-min self-intro video
+    - [x] 1-min self-intro video
     - [x] Main is protected
+    - [] EM-run exercise
