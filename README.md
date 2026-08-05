@@ -6,4 +6,4 @@
     - [x] Init Git repo on GitHub
     - [x] 1-min self-intro video
     - [x] Main is protected
-    - [] EM-run exercise
+    - [x] EM-run exercise
