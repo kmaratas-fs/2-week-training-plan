@@ -1,4 +1,4 @@
-# Day 4 - SQL I: Joins, Aggregates & the Zero-Task Query
+# Day 3 - SQL I: Joins, Aggregates & the Zero-Task Query
 
 **Task**: Write this query correctly: every user with their open-task count including users with zero — LEFT JOIN, filter in the ON clause, COUNT(t.id); verify with row counts on your seeded DB.
 
