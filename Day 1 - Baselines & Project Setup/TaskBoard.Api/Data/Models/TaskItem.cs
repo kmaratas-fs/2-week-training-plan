@@ -22,4 +22,8 @@ public class TaskItem
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     public DateTime? UpdatedAt { get; set; }
+
+    public int? AssignedUserId { get; set; }
+
+    public User? AssignedUser { get; set; }
 }
