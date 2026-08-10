@@ -6,6 +6,7 @@
     - [x] Init Git repo on GitHub
     - [x] 1-min self-intro video
     - [x] Main is protected
+    - [x] EM-run exercise
     - [] EM-run exercise
 
 2. [Week 1 - Day 4: SQL I — Joins, Aggregates & the Zero-Task Query](https://example.com)
