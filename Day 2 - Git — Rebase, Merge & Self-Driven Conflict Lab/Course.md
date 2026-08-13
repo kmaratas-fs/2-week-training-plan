@@ -1,3 +1,3 @@
 # Course
 
-![alt text](./images/course-image.png)
+![Git Branching and Merging course completion](./images/course-image.png)

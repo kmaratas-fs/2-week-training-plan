@@ -3,18 +3,18 @@
 Two branches (`feat/rebase-branch`, `feat/merge-branch`) created off the same commit, each changing the same line in `test.txt` differently.
 
 **Before**
-![before](./images/imagee.png)
+![Both branches diverged from docs: add test.txt](./images/conflict-branches-diverged.png)
 
 **Merge branch into master**
-![merge](./images/imagee-1.png)
+![git merge feat/merge-branch fast-forwards master](./images/conflict-merge-fast-forward.png)
 
 **Rebase branch onto master - conflict**
-![rebase conflict](./images/imagee-2.png)
-![rebase conflict detail](./images/imagee-3.png)
+![git rebase feat/rebase-branch reports CONFLICT in test.txt](./images/conflict-rebase-conflict.png)
+![Conflict markers in test.txt](./images/conflict-markers-in-file.png)
 
 **After resolving**
-![resolved](./images/imagee-4.png)
-![resolved history](./images/imagee-5.png)
+![test.txt with both lines kept](./images/conflict-resolved-file.png)
+![History after the rebase completes](./images/conflict-resolved-history.png)
 
 ## Explanation
 
