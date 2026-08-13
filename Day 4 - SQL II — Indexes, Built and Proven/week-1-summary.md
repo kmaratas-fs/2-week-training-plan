@@ -22,7 +22,8 @@ What I've done so far: Day 1 through Day 4.
 - Added User Table at Day 1's Task
 
 ## Day 4 – SQL II: Indexes
-- Seeded hundreds of thousands of test tasks into the database
+- Seeded 300,000 test tasks across 1,000 users, deliberately skewed so a couple of users hold most of the rows
 - Timed a filtered query before adding an index, then again after
-- Compared the before/after timings and query plans to confirm the index was actually being used and made a difference
+- Compared the before/after query plans in pgAdmin with `EXPLAIN (ANALYZE, BUFFERS)` to confirm the index was actually being used: `Parallel Seq Scan` became `Bitmap Index Scan`, 79ms to 2ms
+- Learned the harder lesson from a first attempt that measured nothing useful — the query has to be a selective equality filter, and the plan (not the stopwatch) is the evidence
 - Finished Day 1 SQL Baseline Recorded Take-Home Pre-Assessment.

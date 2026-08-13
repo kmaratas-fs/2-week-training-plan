@@ -45,7 +45,7 @@ public static class BulkSeeder
         TaskItemPriority.Low, TaskItemPriority.Medium, TaskItemPriority.High
     ];
 
-    public static async Task RunAsync(TaskBoardContext context, int count, bool force)
+    public static async Task RunAsync(TaskBoardContext context, int count, int targetUserCount, bool force)
     {
         var existingCount = await context.TaskItems.CountAsync();
         if (existingCount > 100 && !force)
@@ -57,7 +57,7 @@ public static class BulkSeeder
         }
 
         var random = new Random();
-        var userIds = await EnsureUsersAsync(context, random);
+        var userIds = await EnsureUsersAsync(context, targetUserCount);
 
         Console.WriteLine($"[INFO] Seeding {count:N0} TaskItems using {userIds.Count} users...");
 
@@ -100,20 +100,33 @@ public static class BulkSeeder
         batch.Clear();
     }
 
-    private static async Task<List<int>> EnsureUsersAsync(TaskBoardContext context, Random random)
+    private static async Task<List<int>> EnsureUsersAsync(TaskBoardContext context, int targetUserCount)
     {
         var users = await context.Users.ToListAsync();
 
         var existingNames = users.Select(u => u.Name).ToHashSet();
         var newUsers = new List<User>();
 
-        while (users.Count + newUsers.Count < 40)
+        // Walk the name space in order instead of sampling randomly: rejection sampling
+        // never terminates once the pool is exhausted, and crawls long before that.
+        foreach (var name in EnumerateNames())
         {
-            var name = $"{FirstNames[random.Next(FirstNames.Length)]} {LastNames[random.Next(LastNames.Length)]}";
+            if (users.Count + newUsers.Count >= targetUserCount)
+            {
+                break;
+            }
+
             if (existingNames.Add(name))
             {
                 newUsers.Add(new User { Name = name });
             }
+        }
+
+        if (users.Count + newUsers.Count < targetUserCount)
+        {
+            throw new InvalidOperationException(
+                $"Name pool only yields {NameSpaceSize:N0} distinct names, but {targetUserCount:N0} users were requested. " +
+                "Add more first/last names to widen it.");
         }
 
         if (newUsers.Count > 0)
@@ -126,6 +139,33 @@ public static class BulkSeeder
         // Return plain IDs (not tracked entities) so batches can be flushed with
         // ChangeTracker.Clear() without EF re-inserting detached User navigations.
         return users.Select(u => u.Id).ToList();
+    }
+
+    // FirstNames x LastNames alone is only 320 combinations, so a middle initial widens
+    // the pool to 8,640 distinct names. Plain "First Last" comes first so small runs
+    // still look like the Day 1 seed data.
+    private const int NameSpaceSize = 20 * 16 * 27;
+
+    private static IEnumerable<string> EnumerateNames()
+    {
+        foreach (var lastName in LastNames)
+        {
+            foreach (var firstName in FirstNames)
+            {
+                yield return $"{firstName} {lastName}";
+            }
+        }
+
+        for (var initial = 'A'; initial <= 'Z'; initial++)
+        {
+            foreach (var lastName in LastNames)
+            {
+                foreach (var firstName in FirstNames)
+                {
+                    yield return $"{firstName} {initial}. {lastName}";
+                }
+            }
+        }
     }
 
     private static TaskItem CreateTaskItem(int index, List<int> userIds, Random random, DateTime now)
@@ -153,7 +193,7 @@ public static class BulkSeeder
             DueDate = dueDate,
             CreatedAt = createdAt,
             UpdatedAt = updatedAt,
-            AssignedUserId = assignedUserId, // Index benchmarking for uniqe number of data per user
+            AssignedUserId = assignedUserId // Index benchmarking for uniqe number of data per user
         };
     }
 }

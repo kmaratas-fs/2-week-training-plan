@@ -12,4 +12,15 @@
     <ProjectReference Include="..\..\Day 1 - Baselines &amp; Project Setup\TaskBoard.Api\TaskBoard.Api.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="9.0.10" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="9.0.4" />
+  </ItemGroup>
+
+  <!-- The seeder targets PostgreSQL, so it carries its own connection string rather than
+       borrowing the Day 1 API's SQLite one. -->
+  <ItemGroup>
+    <Content Include="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

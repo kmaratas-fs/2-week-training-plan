@@ -10,9 +10,9 @@ public static class QueryBenchmark
     public static async Task RunAsync(TaskBoardContext context, int? assignedUserId)
     {
 
-        IQueryable<TaskItem> query = context.TaskItems.Where(t => t.AssignedUserId != 1);
+        IQueryable<TaskItem> query = context.TaskItems.Where(t => t.AssignedUserId == 1);
 
-        Console.WriteLine($"[INFO] Querying TaskItems where AssignedUserId not equal to = {1}...");
+        Console.WriteLine($"[INFO] Querying TaskItems where AssignedUserId equals {1}...");
 
         var stopwatch = Stopwatch.StartNew();
         var tasks = await query.ToListAsync();
