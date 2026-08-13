@@ -8,5 +8,7 @@ public interface ITaskItemService
 {
     Task<PaginatedApiResponse<TaskItemResponse>> GetTaskItemsAsync(
         int pageNumber,
-        int pageSize);
+        int pageSize,
+        int? assignedUserId = null,
+        TaskItemStatus? status = null);
 }
