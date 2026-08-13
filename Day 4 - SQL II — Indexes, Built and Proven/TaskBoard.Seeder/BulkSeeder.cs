@@ -153,7 +153,7 @@ public static class BulkSeeder
             DueDate = dueDate,
             CreatedAt = createdAt,
             UpdatedAt = updatedAt,
-            AssignedUserId = 1 // Index benchmarking for uniqe number of data per user
+            AssignedUserId = assignedUserId, // Index benchmarking for uniqe number of data per user
         };
     }
 }

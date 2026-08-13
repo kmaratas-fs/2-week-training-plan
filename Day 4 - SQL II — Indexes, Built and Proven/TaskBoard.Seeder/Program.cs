@@ -111,7 +111,7 @@ public static class Program
         while (dir is not null)
         {
             var candidate = Path.Combine(
-                dir.FullName, "Day 1 - Baselines & Project Setup", "TaskBoard.Api", "Data", "db", "taskboard.db");
+                dir.FullName, "Day 8 - Reliability Day — Self-Driven N+1 Hunt + Timeouts", "TaskBoard.Api", "Data", "db", "taskboard.db");
 
             if (File.Exists(candidate))
             {
