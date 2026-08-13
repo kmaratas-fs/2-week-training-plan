@@ -2,6 +2,8 @@
 
 Testing whether `IX_TaskItems_AssignedUserId` actually speeds up a filtered query, using a large, deliberately skewed dataset.
 
+**Resolved Issue Summary**: See [v2](./taskboard-index-measurement-query-v2.md),
+
 ## Setup
 
 - 700,000 `TaskItems` across 40 users
