@@ -15,7 +15,14 @@ builder.Services.AddControllers()
     });
 
 builder.Services.AddDbContext<TaskBoardContext>(options =>
-    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+{
+    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection"));
+
+    if (builder.Environment.IsDevelopment())
+    {
+        options.EnableSensitiveDataLogging();
+    }
+});
 
 builder.Services.AddScoped<ITaskItemRepository, TaskItemRepository>();
 builder.Services.AddScoped<ITaskItemService, TaskItemService>();
@@ -39,7 +46,8 @@ if (app.Environment.IsDevelopment())
 using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<TaskBoardContext>();
-    await DbSeeder.SeedAsync(context);
+    var logger = scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("TaskBoard.Api.Data.DbSeeder");
+    await DbSeeder.SeedAsync(context, logger);
 }
 
 app.UseHttpsRedirection();

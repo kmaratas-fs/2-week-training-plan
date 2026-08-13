@@ -5,13 +5,13 @@ namespace TaskBoard.Api.Data;
 
 public static class DbSeeder
 {
-    public static async Task SeedAsync(TaskBoardContext context)
+    public static async Task SeedAsync(TaskBoardContext context, ILogger logger)
     {
-        Console.WriteLine("[INFO] Seeding database...");
+        logger.LogInformation("Seeding database...");
 
         if (await context.TaskItems.AnyAsync() || await context.Users.AnyAsync())
         {
-            Console.WriteLine("[INFO] Database already seeded. Skipping seeding.");
+            logger.LogInformation("Database already seeded. Skipping seeding.");
             return;
         }
 
@@ -147,6 +147,6 @@ public static class DbSeeder
         await context.TaskItems.AddRangeAsync(tasks);
         await context.SaveChangesAsync();
 
-        Console.WriteLine("[INFO] Database seeding completed.");
+        logger.LogInformation("Database seeding completed.");
     }
 }

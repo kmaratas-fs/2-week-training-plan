@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using TaskBoard.Api.Common;
 using TaskBoard.Api.Dtos;
@@ -10,36 +11,33 @@ namespace TaskBoard.Api.Controllers;
 public class TaskItemsController : BaseController
 {
     private readonly ITaskItemService _service;
+    private readonly ILogger<TaskItemsController> _logger;
 
-    public TaskItemsController(ITaskItemService service)
+    public TaskItemsController(ITaskItemService service, ILogger<TaskItemsController> logger)
     {
         _service = service;
+        _logger = logger;
     }
 
     [HttpGet]
     public async Task<ActionResult<PaginatedApiResponse<TaskItemResponse>>> GetTaskItems(
         [FromQuery] int pageNumber = 1,
-        [FromQuery] int pageSize = 10)
+        [FromQuery] int pageSize = 10,
+        [FromQuery] int? assignedUserId = null,
+        [FromQuery] TaskItemStatus? status = null)
     {
-        var stopwatch = System.Diagnostics.Stopwatch.StartNew();
-        stopwatch.Start();
+        _logger.LogInformation(
+            "GetTaskItems: pageNumber={PageNumber}, pageSize={PageSize}, assignedUserId={AssignedUserId}, status={Status}",
+            pageNumber, pageSize, assignedUserId, status);
 
-        Console.WriteLine("================================================");
+        var stopwatch = Stopwatch.StartNew();
 
-        Console.WriteLine($"GetTaskItems called with pageNumber={pageNumber}, pageSize={pageSize}");
-
-        Console.WriteLine("================================================");
-
-        var response = await _service.GetTaskItemsAsync(pageNumber, pageSize);
+        var response = await _service.GetTaskItemsAsync(pageNumber, pageSize, assignedUserId, status);
 
         stopwatch.Stop();
-        
-        Console.WriteLine("================================================");
 
-        Console.WriteLine($"GetTaskItems: {stopwatch.ElapsedMilliseconds} ms");
+        _logger.LogInformation("GetTaskItems completed in {ElapsedMilliseconds} ms", stopwatch.ElapsedMilliseconds);
 
-        Console.WriteLine("================================================");
-        
         return AssertResponse(response);
     }
 }
