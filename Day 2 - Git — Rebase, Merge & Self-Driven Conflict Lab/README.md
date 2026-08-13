@@ -1,4 +1,4 @@
-# Week 1 - Day 2: SQL I — Git — Rebase, Merge & Self-Driven Conflict Lab
+# Week 1 - Day 2: Git — Rebase, Merge & Self-Driven Conflict Lab
 
 
 ### Deliverables:
